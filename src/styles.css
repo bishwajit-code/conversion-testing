@@ -1,0 +1,64 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #152218;
+  background: #f2f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(86, 196, 112, 0.16), transparent 28rem),
+    radial-gradient(circle at 85% 85%, rgba(58, 126, 76, 0.12), transparent 30rem),
+    #f7faf7;
+}
+
+.card {
+  width: min(100%, 620px);
+  padding: clamp(28px, 6vw, 52px);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #dce8de;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(32, 70, 42, 0.12);
+}
+
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 28px;
+  border-radius: 16px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.status-icon.success { color: #fff; background: #23863e; }
+.status-icon.error { color: #fff; background: #bd3535; }
+.status-icon.warning { color: #714f00; background: #fff0bd; }
+.status-icon.loading { color: #176c31; background: #dcf4e2; }
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #3b7450;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.03; letter-spacing: -0.045em; }
+.message { margin: 18px 0 30px; color: #57705d; font-size: 1.05rem; line-height: 1.65; }
+
+.details { display: grid; gap: 1px; margin: 0; overflow: hidden; border: 1px solid #e1e9e2; border-radius: 14px; }
+.details div { padding: 16px 18px; background: #f8faf8; }
+.details dt { margin-bottom: 6px; color: #718078; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+.details dd { margin: 0; overflow-wrap: anywhere; color: #24362a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; line-height: 1.5; }
