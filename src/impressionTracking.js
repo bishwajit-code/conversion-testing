@@ -40,3 +40,15 @@ export function sendImpression(impression, ImageRequest = globalThis.Image) {
     pixel.src = impression.url
   })
 }
+
+export async function retryImpression(impression, fetchRequest = globalThis.fetch) {
+  const response = await fetchRequest(impression.url, {
+    method: 'GET',
+    mode: 'no-cors',
+    cache: 'no-store',
+    credentials: 'omit',
+  })
+  if (response.type !== 'opaque' && !response.ok) {
+    throw new Error('The impression retry returned HTTP ' + response.status + '.')
+  }
+}

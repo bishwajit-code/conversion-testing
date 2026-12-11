@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { cpmOffers, createImpression, sendImpression } from './impressionTracking.js'
+import { cpmOffers, createImpression, retryImpression, sendImpression } from './impressionTracking.js'
 
 export default function CpmPublisherTest() {
   const [campaignId, setCampaignId] = useState(cpmOffers[0].campaignId)
@@ -25,8 +25,13 @@ export default function CpmPublisherTest() {
     try {
       const impression = retry ? lastImpression : createImpression(campaignId)
       setLastImpression(impression)
-      await sendImpression(impression)
-      setStatus('Pixel returned. Check the Dev impression and offer reports for recorded results.')
+      if (retry) {
+        await retryImpression(impression)
+        setStatus('Retry dispatched. Check the Dev impression and offer reports for recorded results.')
+      } else {
+        await sendImpression(impression)
+        setStatus('Pixel returned. Check the Dev impression and offer reports for recorded results.')
+      }
     } catch (error) {
       setStatus(error.message)
     } finally {

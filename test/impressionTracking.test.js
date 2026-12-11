@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createImpression, sendImpression } from '../src/impressionTracking.js'
+import { createImpression, retryImpression, sendImpression } from '../src/impressionTracking.js'
 
 const ids = [
   '00000000-0000-4000-8000-000000000001',
@@ -26,7 +26,16 @@ for (const [offer, trackingId, publisher] of [
     const original = createImpression(offer, secure)
     assert.equal(requests.length, 0)
     await sendImpression(original, MockImage)
-    await sendImpression(original, MockImage)
+    await retryImpression(original, async (url, options) => {
+      requests.push(url)
+      assert.deepEqual(options, {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store',
+        credentials: 'omit',
+      })
+      return { type: 'opaque' }
+    })
     const next = createImpression(offer, secure)
     await sendImpression(next, MockImage)
 
@@ -59,7 +68,10 @@ test('a failed pixel can retry the same request without allocating another ID', 
   const impression = createImpression('1094', { randomUUID: () => ids[0] })
 
   await assert.rejects(sendImpression(impression, MockImage), /pixel did not load/)
-  await sendImpression(impression, MockImage)
+  await retryImpression(impression, async (url) => {
+    requests.push(url)
+    return { type: 'opaque' }
+  })
   assert.deepEqual(requests, [impression.url, impression.url])
 })
 
