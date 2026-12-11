@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { clearLegacyConfig, defaultPostbackConfig, sendPostback } from './postbackConfig.js'
 import CpmPublisherTest from './CpmPublisherTest.jsx'
+import BrowserTrackingTest from './BrowserTrackingTest.jsx'
 
 const fields = [
   ['event_id', 'Offer event ID', 'e.g. 1'],
@@ -121,6 +122,7 @@ function App() {
           </div>
         </form>
         <CpmPublisherTest />
+        <BrowserTrackingTest />
       </section>
     </main>
   )
