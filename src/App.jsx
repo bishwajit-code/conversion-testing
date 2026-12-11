@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { clearLegacyConfig, defaultPostbackConfig, sendPostback } from './postbackConfig.js'
+import CpmPublisherTest from './CpmPublisherTest.jsx'
 
 const fields = [
   ['event_id', 'Offer event ID', 'e.g. 1'],
@@ -119,6 +120,7 @@ function App() {
             <button type="button" className="button-secondary" onClick={reset} disabled={sending}>Clear fields</button>
           </div>
         </form>
+        <CpmPublisherTest />
       </section>
     </main>
   )
